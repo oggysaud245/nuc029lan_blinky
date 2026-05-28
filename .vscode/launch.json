@@ -1,0 +1,47 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug NUC029LAN (Nu-Link / OpenOCD)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/blinky.elf",
+            "configFiles": [
+                "${workspaceFolder}/openocd/nulink.cfg",
+                "${workspaceFolder}/openocd/nuc029lan.cfg"
+            ],
+            "openOCDLaunchCommands": [],
+            "svdFile": "",
+            "runToEntryPoint": "main",
+            "armToolchainPath": "/usr/bin",
+            "gdbPath": "/usr/bin/arm-none-eabi-gdb",
+            "preLaunchTask": "Build Firmware",
+            "showDevDebugOutput": "none",
+            "liveWatch": {
+                "enabled": true,
+                "samplesPerSecond": 4
+            }
+        },
+        {
+            "name": "Flash Only (Nu-Link / OpenOCD)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/blinky.elf",
+            "configFiles": [
+                "${workspaceFolder}/openocd/nulink.cfg",
+                "${workspaceFolder}/openocd/nuc029lan.cfg"
+            ],
+            "openOCDLaunchCommands": [
+                "program ${workspaceFolder}/build/blinky.bin verify reset exit 0x00000000"
+            ],
+            "armToolchainPath": "/usr/bin",
+            "gdbPath": "/usr/bin/arm-none-eabi-gdb",
+            "preLaunchTask": "Build Firmware",
+            "showDevDebugOutput": "none"
+        }
+    ]
+}

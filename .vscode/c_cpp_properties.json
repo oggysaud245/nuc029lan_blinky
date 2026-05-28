@@ -1,0 +1,35 @@
+{
+    "configurations": [
+        {
+            "name": "NUC029LAN (BSP + ARM GCC)",
+            "includePath": [
+                "${workspaceFolder}/src",
+                "${workspaceFolder}/Library/CMSIS/Include",
+                "${workspaceFolder}/Library/Device/Nuvoton/NUC029xAN/Include",
+                "${workspaceFolder}/Library/StdDriver/inc"
+            ],
+            "defines": [
+                "NUC029LAN",
+                "__STARTUP_CLEAR_BSS",
+                "USE_ASSERT=0"
+            ],
+            "compilerPath": "/usr/bin/arm-none-eabi-gcc",
+            "cStandard": "c11",
+            "cppStandard": "c++11",
+            "intelliSenseMode": "gcc-arm",
+            "compilerArgs": [
+                "-mcpu=cortex-m0",
+                "-mthumb",
+                "-mfloat-abi=soft"
+            ],
+            "browse": {
+                "path": [
+                    "${workspaceFolder}/src",
+                    "${workspaceFolder}/Library"
+                ],
+                "limitSymbolsToIncludedHeaders": true
+            }
+        }
+    ],
+    "version": 4
+}

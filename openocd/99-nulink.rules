@@ -1,0 +1,21 @@
+# ============================================================
+#  udev rules for Nuvoton Nu-Link debugger
+#
+#  Install:
+#    sudo cp 99-nulink.rules /etc/udev/rules.d/
+#    sudo udevadm control --reload-rules
+#    sudo udevadm trigger
+#    sudo usermod -aG plugdev $USER   (then log out/in)
+# ============================================================
+
+# Nu-Link v1 (NuTiny-SDK boards, NUC029LAN onboard debugger)
+SUBSYSTEM=="usb",    ATTRS{idVendor}=="0416", ATTRS{idProduct}=="5020", MODE="0666", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0416", ATTRS{idProduct}=="5020", MODE="0666", GROUP="plugdev", TAG+="uaccess"
+
+# Nu-Link v2 (newer boards)
+SUBSYSTEM=="usb",    ATTRS{idVendor}=="0416", ATTRS{idProduct}=="511c", MODE="0666", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0416", ATTRS{idProduct}=="511c", MODE="0666", GROUP="plugdev", TAG+="uaccess"
+
+# Nu-Link2 CMSIS-DAP mode
+SUBSYSTEM=="usb",    ATTRS{idVendor}=="0d28", ATTRS{idProduct}=="0204", MODE="0666", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0d28", ATTRS{idProduct}=="0204", MODE="0666", GROUP="plugdev", TAG+="uaccess"
