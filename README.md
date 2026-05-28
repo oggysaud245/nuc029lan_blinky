@@ -11,9 +11,11 @@ No Keil, no IDE required — just `make`.
 | Item | Detail |
 |------|--------|
 | MCU | Nuvoton NUC029LAN (Cortex-M0, 22.1184 MHz HIRC) |
-| Board | NuTiny-SDK-NUC029LAN |
+| Board | Custom board with NUC029LAN |
 | Debug probe | Nuvoton Nu-Link Pro (`VID:PID 0x0416:0x511c`) |
 | LED pin | **P2.7** — active LOW |
+| UART0 TX | **P0.2** (TXD0) |
+| UART0 RX | **P0.3** (RXD0) |
 | Flash | 64 KB APROM @ `0x00000000` |
 | RAM | 4 KB @ `0x20000000` |
 
@@ -174,6 +176,7 @@ Based on the canonical `numicroM0.cfg` from the NuEclipse IDE. Key points:
 
 - **Clock:** HIRC 22.1184 MHz internal oscillator (no external crystal needed)
 - **LED:** P2.7, active LOW, toggled every 500 ms → 1 Hz blink
+- **UART0:** P0.2 (TXD0) / P0.3 (RXD0), 115200 8N1 — prints `LED ON` / `LED OFF`
 - **Delay:** `CLK_SysTickDelay()` from BSP StdDriver, 1 ms resolution
 
 ```c
