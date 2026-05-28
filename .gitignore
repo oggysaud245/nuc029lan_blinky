@@ -7,3 +7,7 @@ build/
 *.map
 *.lss
 .DS_Store
+
+# OpenOCD Nuvoton source tree — built once by build_openocd.sh,
+# not needed in the repo (recreate by re-running the script).
+openocd-nuvoton-src/
